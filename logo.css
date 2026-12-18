@@ -1,0 +1,13 @@
+/* Written by tools/make_media.py: where each letter of the logo sits (percent of the whole). */
+.logo { aspect-ratio: 3069 / 417; }
+.logo .l0 { left: -0.0652%; top: 12.2302%; width: 10.4594%; }
+.logo .l1 { left: 9.0257%; top: 7.6739%; width: 8.9932%; }
+.logo .l2 { left: 16.5200%; top: 4.3165%; width: 10.3291%; }
+.logo .l3 { left: 29.2278%; top: 0.7194%; width: 9.3516%; }
+.logo .l4 { left: 37.7322%; top: -0.4796%; width: 10.2313%; }
+.logo .l5 { left: 46.4972%; top: -0.2398%; width: 10.7853%; }
+.logo .l6 { left: 56.0117%; top: 0.0000%; width: 9.4167%; }
+.logo .l7 { left: 64.4835%; top: 2.1583%; width: 10.1662%; }
+.logo .l8 { left: 73.6722%; top: 4.5564%; width: 8.8302%; }
+.logo .l9 { left: 81.4272%; top: 7.4341%; width: 10.2965%; }
+.logo .l10 { left: 90.3226%; top: 12.7098%; width: 9.7426%; }

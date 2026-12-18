@@ -2,131 +2,416 @@
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Key Crashers: Piano Game | Learn piano by playing in a band</title>
-<meta name="description" content="Key Crashers: Piano Game is a piano-learning game for students and children. Play a real keyboard or piano along with your band, from the garage to the biggest stage. Coming to Mac, iPad and Steam.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Key Crashers: Piano Game | Your piano. Your band. Your stage.</title>
+<meta name="description" content="Key Crashers: Piano Game turns piano practice into a rock-star career. It listens to the piano or keyboard you already own and starts with three notes. Coming soon to iPhone, iPad, Android, Mac, and PC.">
 <meta name="author" content="Castle Music Interactive">
-<meta name="theme-color" content="#150f22">
+<meta name="theme-color" content="#0b0716">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://keycrashers.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Key Crashers">
-<meta property="og:title" content="Key Crashers: Piano Game">
-<meta property="og:description" content="Your piano. Your band. Your stage. A piano-learning game for students and children, coming to Mac, iPad and Steam.">
+<meta property="og:title" content="Key Crashers: Piano Game: Your piano. Your band. Your stage.">
+<meta property="og:description" content="A game, made by a children's piano teacher, that turns practice into a rock-star career. Coming soon to iPhone, iPad, Android, Mac, and PC.">
 <meta property="og:url" content="https://keycrashers.com/">
 <meta property="og:image" content="https://keycrashers.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/TitanOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="logo.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="34" height="34">Key Crashers</a>
-    <nav aria-label="Page">
-      <a href="#game">The game</a>
-      <a href="#screenshots">Screenshots</a>
-      <a href="#trailer">Trailer</a>
-      <a href="#parents">Parents and teachers</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="nav-logo" href="#top" aria-label="Key Crashers, back to the top"><img src="img/logo/logo-640.webp" alt="" width="640" height="87"></a>
+    <nav class="nav-links" aria-label="Page">
+      <a href="#how">How it works</a>
+      <a href="#tour">The tour</a>
+      <a href="#levels">Levels</a>
+      <a href="#story">Story</a>
+      <a href="#more">Features</a>
+      <a href="#parents">Parents</a>
     </nav>
+    <a class="btn btn-gold btn-small nav-cta" href="#play">Free to try</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet"><span></span><span></span><span class="sr">Menu</span></button>
   </div>
+  <nav class="nav-sheet" id="nav-sheet" aria-label="Page, small screens">
+    <a href="#how">How it works</a>
+    <a href="#tour">The tour</a>
+    <a href="#levels">Levels</a>
+    <a href="#story">Story</a>
+    <a href="#more">Features</a>
+    <a href="#parents">For parents</a>
+    <a href="#play">Free to try</a>
+  </nav>
 </header>
 
 <main id="main">
-  <div class="wrap hero">
-    <picture>
-      <source srcset="img/title-800.webp 800w, img/title.webp 1600w" sizes="(min-width: 70rem) 67.5rem, 100vw" type="image/webp">
-      <img src="img/title.webp" alt="The Key Crashers title screen. A band plays on a festival stage under colored spotlights while bright note blocks fall toward a giant piano keyboard." width="1600" height="900" fetchpriority="high">
-    </picture>
-    <h1>Your piano. Your band. Your stage.</h1>
-    <p class="sub">Key Crashers: Piano Game is a video game you play on a real piano keyboard. Every song is a lesson in disguise, so by the time you reach the top you can really play.</p>
-    <ul class="stores" aria-label="Where the game will be sold">
-      <li class="store"><small>Coming soon</small><strong>Mac App Store</strong></li>
-      <li class="store"><small>Coming soon</small><strong>iPad App Store</strong></li>
-      <li class="store"><small>Coming soon</small><strong>Steam</strong></li>
-    </ul>
-    <p class="later">Android tablets will follow later.</p>
+
+  <!-- The stage: the title screen's show, from the game, behind the game's own logo -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="media/hero.webp" aria-hidden="true" tabindex="-1">
+      <source src="media/hero-tall.mp4" type="video/mp4" media="(max-aspect-ratio: 4/5)">
+      <source src="media/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-in">
+      <h1 id="hero-title" class="hero-logo">
+        <span class="sr">Key Crashers: Piano Game</span>
+        <span class="logo" aria-hidden="true">
+          <span class="lt l0" style="--i:0"><img src="img/logo/l00.webp" alt=""></span>
+          <span class="lt l1" style="--i:1"><img src="img/logo/l01.webp" alt=""></span>
+          <span class="lt l2" style="--i:2"><img src="img/logo/l02.webp" alt=""></span>
+          <span class="lt l3" style="--i:3"><img src="img/logo/l03.webp" alt=""></span>
+          <span class="lt l4" style="--i:4"><img src="img/logo/l04.webp" alt=""></span>
+          <span class="lt l5" style="--i:5"><img src="img/logo/l05.webp" alt=""></span>
+          <span class="lt l6" style="--i:6"><img src="img/logo/l06.webp" alt=""></span>
+          <span class="lt l7" style="--i:7"><img src="img/logo/l07.webp" alt=""></span>
+          <span class="lt l8" style="--i:8"><img src="img/logo/l08.webp" alt=""></span>
+          <span class="lt l9" style="--i:9"><img src="img/logo/l09.webp" alt=""></span>
+          <span class="lt l10" style="--i:10"><img src="img/logo/l10.webp" alt=""></span>
+          <span class="shine"></span>
+          <i class="glint" style="--x:31%;--y:6%;--d:2.3s"></i>
+          <i class="glint" style="--x:64%;--y:3%;--d:4.4s"></i>
+          <i class="glint" style="--x:97%;--y:22%;--d:6.1s"></i>
+        </span>
+      </h1>
+      <p class="tagline"><span>Your piano. Your band. Your stage.</span></p>
+      <p class="hero-sub">A game, made by a children's piano teacher, that turns practice into a rock-star career.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>See how it plays</a>
+        <a class="btn btn-ghost" href="#parents">For parents</a>
+      </div>
+      <p class="hero-platforms">Coming soon to <b>iPhone</b>, <b>iPad</b>, <b>Android</b>, <b>Mac</b>, and <b>PC</b></p>
+    </div>
+    <div class="stage-keys" data-piano>
+      <div class="lanes" aria-hidden="true"></div>
+      <div class="keys" role="group" aria-label="A piano keyboard you can play"></div>
+      <p class="keys-hint" aria-hidden="true"><span class="hint-touch">Tap the keys to play</span><span class="hint-keys">Play along: click the keys, or press A S D F G H J</span></p>
+    </div>
+  </section>
+
+  <div class="tape" aria-hidden="true">
+    <div class="tape-row tape-gold"><div class="tape-run">
+      <span>Free to try</span><span>No ads</span><span>No accounts</span><span>No subscription</span><span>Plays on a real piano</span><span>No cables</span>
+      <span>Free to try</span><span>No ads</span><span>No accounts</span><span>No subscription</span><span>Plays on a real piano</span><span>No cables</span>
+    </div></div>
+    <div class="tape-row tape-pink"><div class="tape-run">
+      <span>Three keys to two hands</span><span>Eight levels</span><span>A rival band to beat</span><span>A mystery fan to unmask</span><span>Miss a note? The band plays on</span>
+      <span>Three keys to two hands</span><span>Eight levels</span><span>A rival band to beat</span><span>A mystery fan to unmask</span><span>Miss a note? The band plays on</span>
+    </div></div>
   </div>
 
-  <section id="game" class="band">
+  <!-- The hook (the locked blurb's words) -->
+  <section class="hook" id="game" aria-labelledby="hook-title">
     <div class="wrap">
-      <h2>A band adventure that <em>teaches you piano</em></h2>
-      <p class="lead">You join a band in a run-down garage. Notes fall toward the keys on screen, you play them on your own keyboard, and the band plays along. Play well and the gigs get bigger, the songs get richer and the garage turns into something much grander.</p>
-      <ul class="cards">
-        <li><h3>Play a real instrument</h3><p>Plug in a MIDI keyboard, or play a real piano and let the game listen through the microphone. What you see on screen lines up with the real keys under your hands.</p></li>
-        <li><h3>Eight levels, one ladder</h3><p>Start as a Complete Beginner on three keys and climb all the way to Rock Legend. Songs come in easier and harder versions, so the music grows with you.</p></li>
-        <li><h3>Learn, Practice, Perform</h3><p>Learn a song at your own pace, practice it part by part, then perform it for the crowd and earn stars.</p></li>
-        <li><h3>You always finish the song</h3><p>A mistake costs a star, never the song. A beginner is never stopped halfway or sent back to the start.</p></li>
-        <li><h3>Auditions with three judges</h3><p>Ready for harder parts? Audition for the Timekeeper, the Note Nerd and the Showstopper to move up a level.</p></li>
-        <li><h3>Lessons and the wheel</h3><p>Ziggy teaches short piano lessons, and each one ends with a spin of the Wheel of Gain or Pain.</p></li>
-        <li><h3>Make your rock star</h3><p>Design your character, name your band and draw its logo. Spend your gig money on clothes, gear and a better home for the band.</p></li>
-        <li><h3>An arcade in the garage</h3><p>Four arcade games played on the piano keys, with Clanky the robot to show you how and high scores to beat.</p></li>
-        <li><h3>Classics and reading music</h3><p>A book of classical pieces such as Ode to Joy and F&uuml;r Elise, played as falling notes or from a real music staff, with lessons in how to read it.</p></li>
-        <li><h3>A story to follow</h3><p>A funny mystery told in voiced comic pages: who is the unknown fan sending the band letters? And can you beat the rival band, Rhinestone Riot?</p></li>
+      <h2 class="mega reveal" id="hook-title"><span class="mega-a">Did you quit piano as a kid?</span> <span class="mega-b">Your child doesn't have to.</span></h2>
+      <p class="hook-lead reveal">Set it on the music stand and it listens to the piano or keyboard you already own. No cables. Every song your child learns moves their band from a run-down garage toward headlining arenas, with a rival band to beat and a mystery fan to unmask. The story gives them a reason to come back to the piano tomorrow.</p>
+      <ul class="stats">
+        <li class="reveal"><strong class="num-ice">3</strong><span>notes to start.<br>No experience needed.</span></li>
+        <li class="reveal"><strong class="num-gold">8</strong><span>levels, step by step,<br>to chords and two hands.</span></li>
+        <li class="reveal"><strong class="num-pink">1</strong><span>price opens it all.<br>No subscription.</span></li>
       </ul>
     </div>
   </section>
 
-  <section id="screenshots">
+  <!-- How it works -->
+  <section class="how" id="how" aria-labelledby="how-title">
     <div class="wrap">
-      <h2>Screenshots</h2>
-      <p class="lead">Taken from the game as it is being made. Tap a picture to see it larger.</p>
-      <ul class="shots">
-        <li><a href="img/play.webp"><img src="img/play-640.webp" srcset="img/play-640.webp 640w, img/play.webp 1280w" sizes="(min-width: 40rem) 50vw, 100vw" alt="Colored note blocks fall toward a piano keyboard during F&uuml;r Elise, with the word Perfect over a key just played." width="1280" height="720" loading="lazy"><span>Notes fall toward the keys you play</span></a></li>
-        <li><a href="img/home.webp"><img src="img/home-640.webp" srcset="img/home-640.webp 640w, img/home.webp 1280w" sizes="(min-width: 40rem) 50vw, 100vw" alt="The band's garage, with the band standing among signs for Trophies, Wardrobe, Arcade, Shop, Mailbox, Auditions and the Mystery Board." width="1280" height="720" loading="lazy"><span>The garage, where everything starts</span></a></li>
-        <li><a href="img/staff.webp"><img src="img/staff-640.webp" srcset="img/staff-640.webp 640w, img/staff.webp 1280w" sizes="(min-width: 40rem) 50vw, 100vw" alt="Ode to Joy shown on a music staff above the keyboard, each note colored and numbered for the finger that plays it." width="1280" height="720" loading="lazy"><span>Reading real music in the Classics</span></a></li>
-        <li><a href="img/wheel.webp"><img src="img/wheel-640.webp" srcset="img/wheel-640.webp 640w, img/wheel.webp 1280w" sizes="(min-width: 40rem) 50vw, 100vw" alt="The Wheel of Gain or Pain has stopped on a piano exercise called G Chord." width="1280" height="720" loading="lazy"><span>The Wheel of Gain or Pain</span></a></li>
-        <li><a href="img/arcade.webp"><img src="img/arcade-640.webp" srcset="img/arcade-640.webp 640w, img/arcade.webp 1280w" sizes="(min-width: 40rem) 50vw, 100vw" alt="Showtime Pinball, an arcade game where piano keys work the flippers, with Clanky the robot watching." width="1280" height="720" loading="lazy"><span>Showtime Pinball in the arcade</span></a></li>
-        <li><a href="img/judges.webp"><img src="img/judges-640.webp" srcset="img/judges-640.webp 640w, img/judges.webp 1280w" sizes="(min-width: 40rem) 50vw, 100vw" alt="Three judges hold up score cards of 8, 9 and 7 after an audition. The player has passed." width="1280" height="720" loading="lazy"><span>The judges' verdict</span></a></li>
-        <li><a href="img/creator.webp"><img src="img/creator-640.webp" srcset="img/creator-640.webp 640w, img/creator.webp 1280w" sizes="(min-width: 40rem) 50vw, 100vw" alt="The character creator, with choices for body, face, hair, extras and outfit, and a box for the band name." width="1280" height="720" loading="lazy"><span>Make your rock star</span></a></li>
-        <li><a href="img/title.webp"><img src="img/title-800.webp" alt="The Key Crashers title screen." width="1600" height="900" loading="lazy"><span>Showtime</span></a></li>
-      </ul>
+      <header class="sec-head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Your piano is the <em class="ice">controller.</em></h2>
+      </header>
+      <ol class="steps">
+        <li class="step reveal">
+          <div class="screen"><video data-src="media/listen.mp4" poster="media/listen.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="chip">Soundcheck</span></div>
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3>Set it on the music stand</h3>
+          <p>Key Crashers listens to the piano or keyboard you already own, through the microphone. No cables. On a computer you can also plug in a USB MIDI keyboard.</p>
+        </li>
+        <li class="step reveal">
+          <div class="screen"><video data-src="media/three.mp4" poster="media/three.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="chip">Complete Beginner</span></div>
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3>Play the notes as they fall</h3>
+          <p>Notes fall toward a keyboard on screen that matches the real keys under your hands, with each key's letter and the finger to use.</p>
+        </li>
+        <li class="step reveal">
+          <div class="screen"><video data-src="media/fire.mp4" poster="media/fire.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="chip chip-fire">On fire</span></div>
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3>Your band plays along</h3>
+          <p>Hit the notes and the crowd goes wild. Miss one? The band plays on. A mistake costs a star, never the song.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section id="trailer" class="band">
-    <div class="wrap center">
-      <h2>Trailer</h2>
-      <div class="trailer" role="img" aria-label="The trailer is not ready yet.">
-        <span class="play" aria-hidden="true"></span>
-        <strong>Trailer coming soon</strong>
-        <span>It will play right here.</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="parents">
-    <div class="wrap">
-      <h2>For parents and teachers</h2>
-      <div class="parents">
-        <div>
-          <p class="lead">Key Crashers is built around one rule: the only way forward is to get better at the piano. No level can be bought or skipped.</p>
-          <p>Each level of a song quietly teaches what the next level needs, so practice feels like playing a game and the skill carries over to a real piano.</p>
+  <!-- Trailer: a tall phone, ready for the vertical trailer -->
+  <section class="trailer" id="trailer" aria-labelledby="trailer-title">
+    <div class="wrap trailer-in">
+      <div class="phone-tall reveal">
+        <div class="phone-tall-screen">
+          <!-- When the trailer is approved: see "The trailer" in the README (one video tag replaces the two lines below). -->
+          <img class="trailer-still" src="media/hero.webp" alt="" loading="lazy">
+          <div class="trailer-soon"><span class="play-ring" aria-hidden="true"></span><strong>Trailer coming soon</strong><span>It will play right here.</span></div>
         </div>
-        <ul>
-          <li>No ads, no accounts, no chat and no tracking.</li>
-          <li>The game needs no internet to play. Progress is saved only on your device.</li>
-          <li>Free to try. One purchase, made by a grown-up, opens the full game: no subscription and nothing else to buy. The shop in the game uses pretend money earned by playing.</li>
-          <li>Several students can share one device, each with their own progress.</li>
-          <li>A teacher's panel shows a report on each lesson and each student's progress, and lets a teacher set homework songs.</li>
-          <li>Read the <a href="https://castlemusicinteractive.com/privacy.html">privacy policy</a>, or visit <a href="https://castlemusicinteractive.com/support.html">support</a>.</li>
-        </ul>
       </div>
+      <div class="trailer-copy reveal">
+        <p class="eyebrow">Trailer</p>
+        <h2 id="trailer-title">From the first three notes <em class="gold">to the big stage.</em></h2>
+        <p class="lead">The trailer is almost ready. Until then, every picture and moving shot on this page comes straight from the game.</p>
+        <a class="btn btn-ghost" href="#tour">Take the tour</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- The tour -->
+  <section class="tour" id="tour" aria-labelledby="tour-title">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">The tour</p>
+        <h2 id="tour-title">From a leaky garage <em class="gold">to the festival stage.</em></h2>
+        <p class="lead">Every song your child learns earns fans and opens bigger stages. Here is one song, at the same moment, on three of them. By the arena, it is the Headliner part. Pick a stage.</p>
+      </header>
+      <div class="tour-grid">
+        <div class="venue reveal" data-venues>
+          <div class="jumbotron">
+            <video class="on" data-src="media/garage.mp4" poster="media/garage.webp" muted loop playsinline preload="none" aria-label="Duct Tape Keys, played in the garage"></video>
+            <video data-src="media/club.mp4" poster="media/club.webp" muted loop playsinline preload="none" aria-label="The same moment in the Local Music Club"></video>
+            <video data-src="media/arena.mp4" poster="media/arena.webp" muted loop playsinline preload="none" aria-label="The same moment in the arena, played at Headliner level with both hands"></video>
+          </div>
+          <div class="venue-tabs" role="tablist" aria-label="Stages">
+            <button type="button" role="tab" aria-selected="true" data-venue="0"><small>Stop 1</small><span>The Garage</span><i></i></button>
+            <button type="button" role="tab" aria-selected="false" data-venue="1"><small>Stop 5</small><span>Local Music Club</span><i></i></button>
+            <button type="button" role="tab" aria-selected="false" data-venue="2"><small>Stop 7</small><span>Arena Opening Act</span><i></i></button>
+          </div>
+        </div>
+        <div class="poster reveal">
+          <p class="poster-kicker">Live on the</p>
+          <p class="poster-title">Key Crashers Tour</p>
+          <p class="poster-sub">Eight stages. One band. Yours.</p>
+          <ol class="poster-list">
+            <li><b>01</b>The Garage</li>
+            <li><b>02</b>Backyard Party</li>
+            <li><b>03</b>School Talent Show</li>
+            <li><b>04</b>Coffee Shop</li>
+            <li><b>05</b>Local Music Club</li>
+            <li><b>06</b>Theater</li>
+            <li><b>07</b>Arena Opening Act</li>
+            <li class="poster-top"><b>08</b>Festival Headliner</li>
+          </ol>
+          <p class="poster-foot">Free to try. No cables.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Levels -->
+  <section class="levels" id="levels" aria-labelledby="levels-title">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">Eight levels</p>
+        <h2 id="levels-title">Three keys <em class="ice">to two hands.</em></h2>
+        <p class="lead">No experience needed. It starts with three notes and builds, step by step, to chords and two hands. Every song has a part for every level, so the music grows with your child.</p>
+      </header>
+      <div class="versus reveal">
+        <figure>
+          <div class="screen screen-43"><video data-src="media/three.mp4" poster="media/three.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <figcaption><span class="pill pill-ice">Level 1</span><strong>Complete Beginner</strong><span>Three keys, one finger each.</span></figcaption>
+        </figure>
+        <span class="vs" aria-hidden="true">VS</span>
+        <figure>
+          <div class="screen screen-43"><video data-src="media/legend.mp4" poster="media/legend.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <figcaption><span class="pill pill-gold">Level 8</span><strong>Rock Legend</strong><span>The real part: chords, riffs, and fills.</span></figcaption>
+        </figure>
+        <p class="versus-note">The same song, Duct Tape Keys, at the bottom and the top of the ladder.</p>
+      </div>
+      <ol class="ladder" aria-label="The eight levels">
+        <li class="reveal" style="--n:1"><span class="rung" aria-hidden="true"></span><b>Complete Beginner</b><span>Three fingers on three keys: C, D, and E.</span></li>
+        <li class="reveal" style="--n:2"><span class="rung" aria-hidden="true"></span><b>Rookie</b><span>Five fingers on C, D, E, F, and G.</span></li>
+        <li class="reveal" style="--n:3"><span class="rung" aria-hidden="true"></span><b>Garage Band</b><span>Find the key, keep the beat, reach to A and B.</span></li>
+        <li class="reveal" style="--n:4"><span class="rung" aria-hidden="true"></span><b>Rising Star</b><span>Steady rhythm and two-note shapes.</span></li>
+        <li class="reveal" style="--n:5"><span class="rung" aria-hidden="true"></span><b>Club Act</b><span>Chord shapes like C, F, G, and Am.</span></li>
+        <li class="reveal" style="--n:6"><span class="rung" aria-hidden="true"></span><b>Touring Pro</b><span>Smooth chords that keep the hand close.</span></li>
+        <li class="reveal" style="--n:7"><span class="rung" aria-hidden="true"></span><b>Headliner</b><span>Two hands: bass notes under chords.</span></li>
+        <li class="reveal" style="--n:8"><span class="rung" aria-hidden="true"></span><b>Rock Legend</b><span>The real part, with riffs, fills, and a lead line.</span></li>
+      </ol>
+      <div class="modes">
+        <div class="mode reveal"><span class="mode-ico" aria-hidden="true">1</span><h3>Learn</h3><p>The song waits for you at every note.</p></div>
+        <div class="mode reveal"><span class="mode-ico" aria-hidden="true">2</span><h3>Practice</h3><p>Slow it down as far as half speed, and loop the part that trips you up.</p></div>
+        <div class="mode reveal"><span class="mode-ico" aria-hidden="true">3</span><h3>Perform</h3><p>Play the gig at full speed for stars, fans, and money.</p></div>
+      </div>
+      <div class="audition reveal">
+        <div class="screen screen-43"><video data-src="media/judges.mp4" poster="media/judges.webp" muted loop playsinline preload="none" aria-label="Three judges hold up score cards of 8, 9, and 7. You passed."></video></div>
+        <div class="audition-copy">
+          <p class="eyebrow">Auditions</p>
+          <h3>Ready for harder parts? <em class="gold">Face the judges.</em></h3>
+          <p>To move up a level, audition for the Timekeeper, the Note Nerd, and the Showstopper. No level can be bought or skipped: the only way up is to get better at the piano.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="story" id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">The story</p>
+        <h2 id="story-title">A story worth <em class="pink">coming back for.</em></h2>
+        <p class="lead">Four best friends, one leaky garage, and zero fans. A funny, fully voiced comic-book story plays out between gigs.</p>
+      </header>
+      <div class="comic">
+        <figure class="panel panel-main reveal">
+          <video data-src="media/comic.mp4" poster="media/comic.webp" muted loop playsinline preload="none" aria-label="The opening comic: four best friends started a band, each one named on the page."></video>
+        </figure>
+        <figure class="panel panel-riot reveal">
+          <video data-src="media/riot.mp4" poster="media/riot.webp" muted loop playsinline preload="none" aria-label="The rival band, Rhinestone Riot, on stage."></video>
+          <figcaption><span class="cap">Meet the rivals.</span><span class="panel-text">Rhinestone Riot play the song first, while you watch from the crowd.</span></figcaption>
+        </figure>
+        <figure class="panel panel-win reveal">
+          <video data-src="media/battle.mp4" poster="media/battle.webp" muted loop playsinline preload="none" aria-label="The Battle of the Bands: you win, 87% to their 82%."></video>
+          <figcaption><span class="cap">Battle of the Bands</span><span class="panel-text">Then it is your turn. Play it better than they did to win.</span></figcaption>
+        </figure>
+        <figure class="panel panel-letter reveal">
+          <video data-src="media/letter.mp4" poster="media/letter.webp" muted loop playsinline preload="none" aria-label="A letter from the mystery fan, signed with a lightning bolt."></video>
+          <figcaption><span class="cap">Who is the unknown fan?</span><span class="panel-text">After every audition you pass, a letter arrives, signed with a lightning bolt.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Make it yours -->
+  <section class="bento-sec" id="yours" aria-labelledby="yours-title">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">Make it yours</p>
+        <h2 id="yours-title">Your rock star. <em class="gold">Your band.</em> Your garage.</h2>
+      </header>
+      <div class="bento bento-3">
+        <article class="tile reveal">
+          <div class="tile-media"><video data-src="media/creator.mp4" poster="media/creator.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="tile-copy"><h3>Create your character</h3><p>Body, face, hair, extras, and outfit, then a name for the band.</p></div>
+        </article>
+        <article class="tile reveal">
+          <div class="tile-media"><video data-src="media/logo.mp4" poster="media/logo.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="tile-copy"><h3>Design your band's logo</h3><p>Shapes, words, fonts, and colors, all your own.</p></div>
+        </article>
+        <article class="tile reveal">
+          <div class="tile-media"><video data-src="media/home.mp4" poster="media/home.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="tile-copy"><h3>Build your dream practice space</h3><p>Spend what the band earns on the garage, new clothes, and stage gear.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- More to play -->
+  <section class="bento-sec more" id="more" aria-labelledby="more-title">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">More to play</p>
+        <h2 id="more-title">Lessons, an arcade, <em class="ice">and real sheet music.</em></h2>
+      </header>
+      <div class="bento bento-more">
+        <article class="tile tile-wide reveal">
+          <div class="tile-media"><video data-src="media/pinball.mp4" poster="media/pinball.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="tile-copy"><p class="eyebrow">The arcade</p><h3>Your piano is the controller</h3><p>Four arcade games in an old cabinet in the garage, each a sneaky lesson in finding the keys fast. Clanky the robot shows you how.</p></div>
+        </article>
+        <article class="tile reveal">
+          <div class="tile-media"><video data-src="media/sour.mp4" poster="media/sour.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="tile-copy"><h3>Sour Notes</h3><p>Off-key creatures drift down. Play a creature's key to zap it!</p></div>
+        </article>
+        <article class="tile reveal">
+          <div class="tile-media"><video data-src="media/lesson.mp4" poster="media/lesson.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="tile-copy"><p class="eyebrow">Lessons</p><h3>Ziggy's lessons</h3><p>Short piano lessons, each ending with a spin of the Wheel of Gain or Pain.</p></div>
+        </article>
+        <article class="tile tile-wide reveal">
+          <div class="tile-media"><video data-src="media/staff.mp4" poster="media/staff.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="tile-copy"><p class="eyebrow">The Classics</p><h3>Read real music</h3><p>Well-known pieces, from Ode to Joy to the Moonlight Sonata, with a scrolling staff that teaches your child to read music.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Devices -->
+  <section class="devices" id="devices" aria-labelledby="devices-title">
+    <div class="wrap">
+      <header class="sec-head center reveal">
+        <p class="eyebrow">Everywhere</p>
+        <h2 id="devices-title">Play on your phone, tablet, <em class="gold">or computer.</em></h2>
+      </header>
+      <div class="device-row">
+        <figure class="device device-laptop reveal">
+          <div class="dv-laptop"><div class="dv-lid"><div class="dv-screen"><video data-src="media/arena.mp4" poster="media/arena.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div></div><div class="dv-base"></div></div>
+          <figcaption>Mac &amp; PC</figcaption>
+        </figure>
+        <figure class="device device-tablet reveal">
+          <div class="dv-tablet"><div class="dv-screen"><video data-src="media/legend.mp4" poster="media/legend.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+          <figcaption>iPad &amp; Android</figcaption>
+        </figure>
+        <figure class="device device-phone reveal">
+          <div class="dv-phone"><div class="dv-screen"><video data-src="media/phone.mp4" poster="media/phone.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+          <figcaption>iPhone &amp; Android</figcaption>
+        </figure>
+      </div>
+      <p class="devices-note reveal">On a phone or tablet, the game hears your piano through the microphone. On a computer, use the microphone or plug in a USB MIDI keyboard.</p>
+    </div>
+  </section>
+
+  <!-- Parents and teachers -->
+  <section class="parents" id="parents" aria-labelledby="parents-title">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">For parents and teachers</p>
+        <h2 id="parents-title">Screen time that builds <em>a real skill.</em></h2>
+        <p class="lead">It works alongside weekly lessons or as a first step before them. Each level of a song quietly teaches what the next level needs, so the skill carries over to a real piano.</p>
+      </header>
+      <ul class="trust">
+        <li class="reveal"><span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.3v5.9c0 4.8 3.2 8.9 7.5 10.3 4.3-1.4 7.5-5.5 7.5-10.3V5.3z"/><path d="m8.6 12 2.4 2.4 4.4-4.8"/></svg></span><h3>No ads, no accounts</h3><p>Nothing to sign up for. No chat and no tracking.</p></li>
+        <li class="reveal"><span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 14.8c.5 1 1.6 1.5 2.8 1.5 1.6 0 2.8-.9 2.8-2.2 0-3.1-5.5-1.6-5.5-4.4 0-1.2 1.1-2.1 2.6-2.1 1.1 0 2 .5 2.5 1.3M12 5.8v1.3m0 9.2v1.4"/></svg></span><h3>No subscription</h3><p>Free to try, then one price: about the cost of a single piano lesson.</p></li>
+        <li class="reveal"><span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 9.2a12.5 12.5 0 0 1 17 0M6.4 12.4a8.3 8.3 0 0 1 11.2 0M9.3 15.6a4.1 4.1 0 0 1 5.4 0"/><circle cx="12" cy="19" r="1"/><path d="M4 4l16 16"/></svg></span><h3>Plays offline</h3><p>No internet needed to play. Progress is saved only on your device.</p></li>
+        <li class="reveal"><span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c.6-3.4 2.8-5.5 6-5.5s5.4 2.1 6 5.5M14.4 14.9c.6-.4 1.3-.6 2.1-.6 2.4 0 4.1 1.8 4.6 4.7"/></svg></span><h3>A band for every child</h3><p>Every child gets their own band on one device, with their own progress.</p></li>
+        <li class="reveal"><span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M8 16v-4m4 4V8.5m4 7.5v-6"/></svg></span><h3>Teacher mode</h3><p>Opens every song and level for lessons. A report shows each session's songs, stars, accuracy, and weakest section.</p></li>
+        <li class="reveal"><span class="t-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3.2 2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.6l-5.3 2.9 1.1-5.9-4.4-4.1 6-.8z"/></svg></span><h3>Never stopped halfway</h3><p>A mistake costs a star, never the song. A beginner is never sent back to the start.</p></li>
+      </ul>
+      <p class="parents-links reveal">Read the <a href="https://castlemusicinteractive.com/privacy.html">privacy policy</a>, or visit <a href="https://castlemusicinteractive.com/support.html">support</a>. Questions? <a href="mailto:support@castlemusicinteractive.com">support@castlemusicinteractive.com</a></p>
+    </div>
+  </section>
+
+  <!-- Finale -->
+  <section class="finale" id="play" aria-labelledby="play-title">
+    <div class="finale-glow" aria-hidden="true"></div>
+    <div class="confetti" aria-hidden="true"></div>
+    <div class="wrap center">
+      <img class="finale-logo reveal" src="img/logo/logo.webp" alt="Key Crashers" width="2400" height="326" loading="lazy">
+      <h2 id="play-title" class="reveal">Free to try. <em class="gold">One price, no subscription.</em></h2>
+      <ul class="platforms" aria-label="Coming soon to">
+        <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span><small>Coming soon</small>iPhone</span></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3" width="17" height="18" rx="2.5"/><path d="M11 18h2"/></svg><span><small>Coming soon</small>iPad</span></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M9.5 5.5h5"/></svg><span><small>Coming soon</small>Android</span></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M1.5 19.5h21"/></svg><span><small>Coming soon</small>Mac</span></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="1.5"/><path d="M9 20.5h6M12 16.5v4"/></svg><span><small>Coming soon</small>PC</span></li>
+      </ul>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>&copy; 2026 Castle Music Interactive. All rights reserved.</span>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-logo" href="#top"><img src="img/logo/logo-640.webp" alt="Key Crashers, back to the top" width="640" height="87" loading="lazy"></a>
     <nav aria-label="Footer">
       <a href="https://castlemusicinteractive.com/">Castle Music Interactive</a>
       <a href="https://castlemusicinteractive.com/support.html">Support</a>
       <a href="https://castlemusicinteractive.com/privacy.html">Privacy policy</a>
       <a href="mailto:support@castlemusicinteractive.com">Contact</a>
     </nav>
+    <p class="foot-legal">&copy; 2026 Castle Music Interactive. All rights reserved. Every picture and moving shot on this page is from the game.</p>
   </div>
 </footer>
 </body>
