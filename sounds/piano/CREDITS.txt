@@ -1,0 +1,9 @@
+Piano notes for the keyboard on keycrashers.com
+
+Salamander Grand Piano V3 by Alexander Holm: a Yamaha C5, recorded with two AKG C414 microphones.
+Licensed under Creative Commons Attribution 3.0: https://creativecommons.org/licenses/by/3.0/
+Source: https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html
+
+These are the same recordings the game Key Crashers plays: 13 notes, every three semitones from
+C3 to C6, at one loudness. Changes from the original: each note tuned, its silence before the
+note trimmed, the whole set given one gain, cut to 4.5 seconds with a fade, and saved as MP3.

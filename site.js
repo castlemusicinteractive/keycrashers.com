@@ -1,4 +1,5 @@
-/* keycrashers.com: the page's one script. It fetches nothing, stores nothing and sets no cookies.
+/* keycrashers.com: the page's one script. It fetches only the keyboard's piano notes, from this site; it
+   stores nothing and sets no cookies.
    Everything here makes the page move: the top bar, things coming into view, videos that play only
    while they are on screen, the stage picker, the keyboard at the foot of the stage, and the confetti. */
 (() => {
@@ -192,24 +193,91 @@
       k._off = setTimeout(() => k.classList.remove("lit"), ms);
     };
 
-    // a small electric-piano voice, made on the spot (no sound file is loaded)
-    let ctx = null, out = null;
-    const sound = (midi) => {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
+    // The game's own piano: the Salamander Grand Piano (a Yamaha C5 recorded by Alexander Holm, CC BY 3.0),
+    // recorded every three semitones from C3 to C6 and served from this site, each note bent at most one
+    // semitone to reach its key, as the game does. A note rings while its key is held and fades, as with a
+    // light pedal, once it is let go.
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const NOTES = ["C3", "Ds3", "Fs3", "A3", "C4", "Ds4", "Fs4", "A4", "C5", "Ds5", "Fs5", "A5", "C6"];
+    const LOW = 48, HIGH = 84, LEVEL = 0.75, RING = 0.32;   // RING: the fade's time constant, in seconds
+    const samples = new Map();   // recorded pitch -> { buf, at: where the note starts in it }
+    let ctx = null, out = null, fetching = false;
+    const live = () => {
+      if (!AC) return null;
       if (!ctx) {
         ctx = new AC();
-        const comp = ctx.createDynamicsCompressor();
+        const limit = ctx.createDynamicsCompressor();   // only catches big chords: a piano keeps its touch
+        limit.threshold.value = -8; limit.knee.value = 6; limit.ratio.value = 8;
+        limit.attack.value = 0.003; limit.release.value = 0.25;
         out = ctx.createGain();
-        out.gain.value = 0.55;
-        out.connect(comp).connect(ctx.destination);
+        out.gain.value = 0.9;
+        out.connect(limit).connect(ctx.destination);
       }
       if (ctx.state === "suspended") ctx.resume();
+      return ctx;
+    };
+    // fetched once the page has settled (or at the first touch), decoded away from the speakers
+    const fetchPiano = () => {
+      if (fetching || !AC || !OAC || !window.fetch) return;
+      fetching = true;
+      const dec = new OAC(2, 1, 44100);
+      NOTES.forEach((name, i) => {
+        fetch("sounds/piano/" + name + ".mp3")
+          .then((r) => r.arrayBuffer())
+          .then((b) => new Promise((ok, no) => dec.decodeAudioData(b, ok, no)))
+          .then((buf) => {
+            // an MP3 can begin with a few milliseconds of encoder silence: start at the note itself
+            const d = buf.getChannelData(0);
+            let s = 0;
+            while (s < d.length && Math.abs(d[s]) < 0.002) s++;
+            samples.set(LOW + 3 * i, { buf, at: Math.max(0, s / buf.sampleRate - 0.002) });
+          })
+          .catch(() => {});
+      });
+    };
+    const settled = () => (window.requestIdleCallback ? requestIdleCallback(fetchPiano, { timeout: 2500 }) : setTimeout(fetchPiano, 800));
+    const thrift = navigator.connection && navigator.connection.saveData;
+    if (!thrift) { if (document.readyState === "complete") settled(); else addEventListener("load", settled, { once: true }); }
+    piano.addEventListener("pointerenter", fetchPiano, { once: true });
+
+    const ringing = new Map();   // key -> { src, g }
+    const letGo = (midi, quick) => {
+      const v = ringing.get(midi);
+      if (!v || !ctx) return;
+      ringing.delete(midi);
+      const t = ctx.currentTime;
+      v.g.gain.cancelScheduledValues(t);
+      v.g.gain.setValueAtTime(v.g.gain.value, t);
+      v.g.gain.setTargetAtTime(0, t, quick ? 0.015 : RING);
+      try { v.src.stop(t + (quick ? 0.12 : RING * 5)); } catch (_) { /* already stopped */ }
+    };
+    const sound = (midi) => {
+      const rec = Math.min(HIGH, Math.max(LOW, LOW + 3 * Math.round((midi - LOW) / 3)));
+      const s = samples.get(rec);
+      if (!s) { synth(midi); fetchPiano(); return; }
+      const c = live();
+      if (!c) return;
+      letGo(midi, true);   // a key struck again while it rings
+      const src = c.createBufferSource(), g = c.createGain();
+      src.buffer = s.buf;
+      src.playbackRate.value = Math.pow(2, (midi - rec) / 12);
+      g.gain.value = LEVEL;
+      src.connect(g).connect(out);
+      src.start(c.currentTime, s.at);
+      const v = { src, g };
+      ringing.set(midi, v);
+      src.onended = () => { if (ringing.get(midi) === v) ringing.delete(midi); };
+    };
+
+    // a small electric-piano voice, made on the spot: only for a key played before the piano has arrived
+    const synth = (midi) => {
+      if (!live()) return;
       const t = ctx.currentTime, f = 440 * Math.pow(2, (midi - 69) / 12);
       const env = ctx.createGain();
       env.gain.setValueAtTime(0.0001, t);
-      env.gain.exponentialRampToValueAtTime(0.5, t + 0.006);
-      env.gain.exponentialRampToValueAtTime(0.16, t + 0.3);
+      env.gain.exponentialRampToValueAtTime(0.3, t + 0.006);
+      env.gain.exponentialRampToValueAtTime(0.1, t + 0.3);
       env.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
       const tone = ctx.createBiquadFilter();
       tone.type = "lowpass";
@@ -223,14 +291,46 @@
         o.start(t); o.stop(t + 2.3);
       });
     };
-    const press = (midi) => { sound(midi); light(midi, 220); piano.classList.add("played"); };
+    // a key stays lit while it is held
+    const press = (midi) => { sound(midi); light(midi, 8000); piano.classList.add("played"); };
+    const lift = (midi) => {
+      letGo(midi, false);
+      const k = byMidi.get(midi);
+      if (k) { clearTimeout(k._off); k._off = setTimeout(() => k.classList.remove("lit"), 90); }
+    };
 
+    // a mouse or a finger can slide along the keys, playing each one it crosses
+    const held = new Map();   // pointer -> the key it holds down
+    const keyAt = (e) => {
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      const k = el && el.closest && el.closest(".key");
+      return k && keysEl.contains(k) ? Number(k.dataset.midi) : null;
+    };
     keysEl.addEventListener("pointerdown", (e) => {
       const k = e.target.closest(".key");
       if (!k) return;
       e.preventDefault();
-      press(Number(k.dataset.midi));
+      if (k.hasPointerCapture && k.hasPointerCapture(e.pointerId)) k.releasePointerCapture(e.pointerId);
+      const midi = Number(k.dataset.midi);
+      held.set(e.pointerId, midi);
+      press(midi);
     });
+    keysEl.addEventListener("pointermove", (e) => {
+      if (!held.has(e.pointerId)) return;
+      const midi = keyAt(e), was = held.get(e.pointerId);
+      if (midi === was) return;
+      if (was !== null) lift(was);
+      held.set(e.pointerId, midi);
+      if (midi !== null) press(midi);
+    });
+    const up = (e) => {
+      if (!held.has(e.pointerId)) return;
+      const was = held.get(e.pointerId);
+      held.delete(e.pointerId);
+      if (was !== null) lift(was);
+    };
+    ["pointerup", "pointercancel"].forEach((t) => addEventListener(t, up));
+    keysEl.addEventListener("pointerleave", up);
 
     // computer keys, as in the game: A S D F G H J ... play C D E F G A B ..., W E T Y U the black keys
     const MAP = { a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12, o: 13, l: 14, p: 15, ";": 16 };
@@ -243,6 +343,11 @@
       if (off === undefined) return;
       press(60 + off);
     });
+    addEventListener("keyup", (e) => {
+      const off = MAP[e.key.toLowerCase()];
+      if (off !== undefined) lift(60 + off);
+    });
+    addEventListener("blur", () => { ringing.forEach((_, midi) => lift(midi)); held.clear(); });
 
     // notes falling onto the keys: Ode to Joy, quietly, until someone plays
     if (!reduce && "animate" in Element.prototype) {
