@@ -611,3 +611,26 @@ em.pink { background-image: var(--grad-pink); }
   .tape-run { transform: none; }
   .glint { display: none; }
 }
+
+/* ---------- Email signup (built only when site_config.json has SIGNUP_ACTION) ---------- */
+.hero-signup { margin: 0.7rem 0 0; font-size: 0.95rem; }
+.js .hero-signup { animation: rise 0.9s var(--ease) 1.95s both; }
+.hero-signup a { color: var(--gold); font-weight: 700; text-underline-offset: 3px; }
+.hero-signup a:hover { color: #fff; }
+.signup { max-width: 34rem; margin: 3.2rem auto 0; padding: 1.8rem clamp(1.1rem, 4vw, 2rem) 1.6rem; border-radius: 22px; text-align: center; scroll-margin-top: 6rem;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.signup h3 { margin: 0 0 0.6rem; font: 400 clamp(1.4rem, 3vw, 1.8rem)/1.15 var(--display); }
+.signup p { margin: 0 0 1.2rem; color: var(--soft); }
+.signup-row { display: flex; gap: 0.6rem; }
+.signup input { flex: 1; min-width: 0; padding: 0.85em 1.1em; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(6, 3, 12, 0.6); color: var(--white); font: 1rem var(--body); }
+.signup input::placeholder { color: var(--dim); }
+.signup input:focus-visible { outline: 3px solid var(--ice); outline-offset: 2px; border-color: transparent; }
+.signup .btn { flex: none; border: 0; cursor: pointer; font-family: inherit; }
+.signup .signup-fine { margin: 1rem 0 0; font-size: 0.85rem; color: var(--dim); }
+.signup-fine a { color: var(--soft); }
+.signup-fine a:hover { color: #fff; }
+@media (max-width: 480px) { .signup-row { flex-direction: column; } .signup .btn { justify-content: center; } }
+.thanks { min-height: 78vh; display: grid; align-items: center; }
+.thanks h1 { font-size: clamp(2rem, 4.6vw, 3.6rem); margin: 0 auto 1.4rem; max-width: 22ch; text-wrap: balance; }
+.thanks h1 em { display: block; font-style: normal; }
+.thanks .lead { max-width: 34rem; margin: 0 auto 2.2rem; color: var(--soft); }
