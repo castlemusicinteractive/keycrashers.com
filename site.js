@@ -58,6 +58,16 @@
     vio.observe(heroVideo);
   }
 
+  /* ---------- The trailer: a big play button over the poster, then the player's own controls ---------- */
+  const trailer = $(".trailer-video"), trailerPlay = $(".trailer-play");
+  if (trailer && trailerPlay) {
+    const started = () => { trailerPlay.hidden = true; trailer.controls = true; };
+    trailer.controls = false;
+    trailerPlay.hidden = false;
+    trailerPlay.addEventListener("click", () => { started(); trailer.muted = false; play(trailer); trailer.focus(); });
+    trailer.addEventListener("play", started);
+  }
+
   /* ---------- The stage fades back as the page scrolls ---------- */
   const heroIn = $(".hero-in");
   if (!reduce) {

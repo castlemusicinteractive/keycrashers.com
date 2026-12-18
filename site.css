@@ -317,18 +317,25 @@ em.pink { background-image: var(--grad-pink); }
 }
 .trailer-in { position: relative; display: grid; grid-template-columns: auto 1fr; gap: clamp(2.5rem, 7vw, 6rem); align-items: center; }
 .phone-tall {
-  position: relative; width: min(21rem, 78vw); aspect-ratio: 9 / 19; padding: 0.8rem; border-radius: 3.2rem; margin: 0 auto;
+  position: relative; width: min(21rem, 78vw); padding: 0.8rem; border-radius: 3.2rem; margin: 0 auto;
   background: linear-gradient(145deg, #2a2440, #0b0912 40%, #1a1626);
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.14), 0 0 0 1px #000, 0 50px 100px rgba(0, 0, 0, 0.6), 0 0 120px rgba(255, 61, 154, 0.25);
   rotate: -3deg;
 }
-.phone-tall::before { content: ""; position: absolute; top: 1.55rem; left: 50%; translate: -50% 0; width: 5.6rem; height: 1.6rem; border-radius: 1rem; background: #000; z-index: 3; }
-.phone-tall-screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 2.5rem; background: #000; }
-.phone-tall-screen video { width: 100%; height: 100%; object-fit: cover; }
-.trailer-still { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; filter: saturate(1.15) brightness(0.55); scale: 1.05; }
-.trailer-soon { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.4rem; padding: 1rem; }
-.trailer-soon strong { font: 400 1.5rem/1.15 var(--display); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8); }
-.trailer-soon span:not(.play-ring) { color: var(--soft); font-size: 0.95rem; }
+.phone-tall::before { content: ""; position: absolute; top: 1.1rem; left: 50%; translate: -50% 0; width: 4.4rem; height: 1.1rem; border-radius: 1rem; background: #000; z-index: 3; pointer-events: none; }
+/* the screen is the trailer's own shape (9:16), so nothing of it is cut off */
+.phone-tall-screen { position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 2.5rem; background: #000; }
+.phone-tall-screen video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.trailer-play {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.35rem;
+  padding: 1rem 1rem 22%; border: 0; color: #fff; cursor: pointer; text-align: center;
+  background: linear-gradient(180deg, rgba(8, 4, 16, 0) 45%, rgba(8, 4, 16, 0.72));
+}
+.trailer-play[hidden] { display: none; }
+.trailer-play strong { font: 400 1.5rem/1.15 var(--display); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8); }
+.trailer-play span:not(.play-ring) { color: var(--soft); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em; }
+.trailer-play .play-ring { transition: transform 0.25s var(--ease), box-shadow 0.25s ease; }
+.trailer-play:hover .play-ring, .trailer-play:focus-visible .play-ring { transform: scale(1.08); box-shadow: inset 0 0 0 3px #fff, 0 0 50px rgba(255, 210, 63, 0.6); }
 .play-ring { width: 5.2rem; height: 5.2rem; border-radius: 50%; display: grid; place-items: center; margin-bottom: 0.9rem; background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.85), 0 0 40px rgba(255, 210, 63, 0.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .play-ring::after { content: ""; margin-left: 0.35rem; border-left: 1.4rem solid #fff; border-top: 0.85rem solid transparent; border-bottom: 0.85rem solid transparent; }
 .js .play-ring { animation: pulse 2.4s ease-in-out infinite; }
