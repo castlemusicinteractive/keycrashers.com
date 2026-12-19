@@ -232,14 +232,6 @@ em.pink { background-image: var(--grad-pink); }
   background: radial-gradient(circle, color-mix(in srgb, var(--c) 60%, white) 0, transparent 62%); animation: splash 0.45s ease-out both;
 }
 @keyframes splash { from { opacity: 1; scale: 0.3; } to { opacity: 0; scale: 1.4; } }
-.keys-hint {
-  position: absolute; left: 50%; bottom: calc(100% + 0.4rem); translate: -50% 0; margin: 0; white-space: nowrap;
-  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6);
-  transition: opacity 0.4s;
-}
-.keys-hint .hint-keys { display: none; }
-@media (hover: hover) and (pointer: fine) { .keys-hint .hint-keys { display: inline; } .keys-hint .hint-touch { display: none; } }
-.played .keys-hint { opacity: 0; }
 
 /* ---------- Tape ---------- */
 .tape { position: relative; z-index: 3; padding: 2.4rem 0 2.8rem; margin-top: -0.5rem; overflow: hidden; }

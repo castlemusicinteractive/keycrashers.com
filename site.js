@@ -302,7 +302,7 @@
       });
     };
     // a key stays lit while it is held
-    const press = (midi) => { sound(midi); light(midi, 8000); piano.classList.add("played"); };
+    const press = (midi) => { sound(midi); light(midi, 8000); };
     const lift = (midi) => {
       letGo(midi, false);
       const k = byMidi.get(midi);
