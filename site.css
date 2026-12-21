@@ -626,3 +626,4 @@ em.pink { background-image: var(--grad-pink); }
 .thanks h1 { font-size: clamp(2rem, 4.6vw, 3.6rem); margin: 0 auto 1.4rem; max-width: 22ch; text-wrap: balance; }
 .thanks h1 em { display: block; font-style: normal; }
 .thanks .lead { max-width: 34rem; margin: 0 auto 2.2rem; color: var(--soft); }
+.thanks .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; }
